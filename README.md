@@ -1,5 +1,4 @@
-xBRZ upscaling commandline tool
-===============================
+# xBRZ upscaling commandline tool
 
 Copyright (c) 2020 Przemysław Grzywacz <nexather@gmail.com>
 
@@ -18,23 +17,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-
-
-Overview
---------
+## Overview
 
 This tool allows you to scale your graphics with xBRZ algorithm, see https://en.wikipedia.org/wiki/Pixel-art_scaling_algorithms#xBR_family
 
 
-External code
--------------
+## External code
 
 The following external code is included in this repository:
 
 * https://sourceforge.net/projects/xbrz/files/xBRZ/ - xBRZ implementation
 
-Dependencies
-------------
+## Dependencies
 
 The following dependencies are needed to compile xbrzscale:
 
@@ -56,28 +50,36 @@ Some additional libraries are needed. I'm sure you'll figure it out.
 If you need SDL1.2 support, check sdl1.2 git branch.
 
 
-Compiling
----------
+## Compiling
 
-For Mac and Linux:
+### For Mac and Linux:
 
 run `make` and you should end up with a binary called `xbrzscale`.
 
-For Windows:
+### For Windows:
 
 run `mingw32-make -f Makefile-win` and you should end up with a binary called `xbrzscale.exe`
 
-Usage
------
+### With Nix:
 
-	`xbrztool scale_factor input_image output_image`
+single run:
+```bash
+nix run github:atheros/xbrzscale -- scale_factor input_image output_image
+```
 
-* `scale_factor` - Controls how much your image should be scaled. It should be an integer between 2 and 5 (inclusive).
+enter shell with xbrzscale available
+```bash
+nix shell github:atheros/xbrzscale
+```
+
+## Usage
+
+```bash
+xbrzscale scale_factor input_image output_image
+```
+
+* `scale_factor` - Controls how much your image should be scaled. It should be an integer between 2 and 6 (inclusive).
 * `input_image` - Input image is the filename of the image you want to scale. Image format can be anything that SDL_image supports.
 * `output_image` - Filename where the scaled image should be saved. The only supported format is PNG!
 
 Please note I only tested the scaling on 32bit RGBA PNGs, I have no idea if this will work with 8bit indexed images.
-
-
-
-
